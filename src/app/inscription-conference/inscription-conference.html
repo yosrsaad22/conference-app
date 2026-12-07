@@ -1,0 +1,5 @@
+@if (conference(); as c) {
+  <p>{{ id() }} - {{ title() }}</p>
+  <button (click)="confirmerInscription()">Confirmer l'inscription</button>
+} @else { <p>Conférence introuvable.</p> }
+<p><a routerLink="/conferences">Retour aux conférences</a></p>

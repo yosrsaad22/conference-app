@@ -1,0 +1,1 @@
+@if (conference(); as c) { <h2>{{ c.title }}</h2><p>{{ c.description }}</p><p>{{ c.date }} — {{ c.location }}</p><a [routerLink]="['/inscription', c.id, c.title]">S'inscrire</a> } @else { <p>Conférence introuvable.</p> } <p><a routerLink="/conferences">Retour</a></p>

@@ -1,0 +1,10 @@
+<section><h2>Liste des conférences à venir</h2><p>Cliquez sur une conférence pour afficher ses détails.</p>
+<div class="conference-list">
+@for (c of conferences; track c.id) {
+  <article><h3><a [routerLink]="['/conferences', c.id]">{{ c.title }}</a></h3><p>{{ c.description }}</p><p><b>Date :</b> {{ c.date }}</p><p><b>Lieu :</b> {{ c.location }}</p><p><b>Places restantes :</b> {{ c.places }}</p><a class="btn" [class.warning]="c.places <= 2" [routerLink]="['/inscription', c.id, c.title]">S'inscrire</a> <a class="btn blue" [routerLink]="['inscription', c.id, c.title]">S'inscrire (en bas)</a></article>
+}
+</div></section>
+<article class="old"><h3>{{ old.title }}</h3><p>{{ old.description }}</p><p>Date : {{ old.date }}</p><p>Lieu : {{ old.location }}</p><p>Places restantes : {{ old.places }}</p>
+<a class="btn" [routerLink]="['/inscription', old.id, old.title]">S'inscrire</a>
+<a class="btn blue" [routerLink]="['inscription', old.id, old.title]">S'inscrire</a></article>
+<router-outlet></router-outlet>
