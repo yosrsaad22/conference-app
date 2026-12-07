@@ -1,5 +1,59 @@
 @if (conference(); as c) {
+
+  <h2>Inscription à la conférence</h2>
+
   <p>{{ id() }} - {{ title() }}</p>
-  <button (click)="confirmerInscription()">Confirmer l'inscription</button>
-} @else { <p>Conférence introuvable.</p> }
-<p><a routerLink="/conferences">Retour aux conférences</a></p>
+
+  <form [formGroup]="inscriptionForm"
+        (ngSubmit)="showForm()">
+
+    <label>Name</label>
+
+    <input type="text"
+           formControlName="Name"
+           placeholder="Enter your name">
+
+    @if (inscriptionForm.get('Name')?.invalid
+    && inscriptionForm.get('Name')?.touched) {
+
+      <p style="color: red;">Name is required.</p>
+
+    }
+
+    <br><br>
+
+    <label>Email</label>
+
+    <input type="email"
+           formControlName="Email"
+           placeholder="Enter your email">
+
+    @if (inscriptionForm.get('Email')?.invalid
+    && inscriptionForm.get('Email')?.touched) {
+
+      <p style="color: red;">Enter a valid email.</p>
+
+    }
+
+    <br><br>
+
+    <button type="submit"
+            [disabled]="inscriptionForm.invalid">
+
+      Confirmer l'inscription
+
+    </button>
+
+  </form>
+
+} @else {
+
+  <p>Conférence introuvable.</p>
+
+}
+
+<p>
+  <a routerLink="/conferences">
+    Retour aux conférences
+  </a>
+</p>
